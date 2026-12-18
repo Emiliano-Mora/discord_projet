@@ -18,7 +18,11 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 
 
-
+@bot.event
+async def on_ready():
+    # Envoie les commandes slash a Discord au demarrage.
+    await bot.tree.sync()
+    print(f"Connecte en tant que {bot.user}")
 
 
 
